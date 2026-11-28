@@ -37,7 +37,7 @@ def SingleBoxDown(n):
 def SingleBoxUp(n):
     for i in range(0, n):
         print(f"[抱箱一个动作组] 搬起箱子 one_boxup (第{i + 1}/{n}次)")
-        base_action.action("one_boxup")
+        base_action.action("one_boxup1")
         time.sleep(SLEEP_BOX_LIFT_S)
 
 
@@ -79,7 +79,7 @@ def SingleBoxRMove1(n):
 def SingleBoxRMove2(n):
     for _ in range(n):
         print("[抱箱一个动作组] 右移大步")
-        base_action.action("one_bigright")
+        base_action.action("one_bigright1")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
@@ -93,7 +93,7 @@ def SingleBoxLMove1(n):
 def SingleBoxLMove2(n):
     for _ in range(n):
         print("[抱箱一个动作组] 左移大步")
-        base_action.action("one_bigleft")
+        base_action.action("one_bigleft1")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
@@ -137,28 +137,28 @@ def MultiBoxDown(n):
 def MultiBoxUp(n):
     for i in range(0, n):
         print(f"[抱箱二或四个动作组] 搬起箱子 four_boxup (第{i + 1}/{n}次)")
-        base_action.action("four_boxup")
+        base_action.action("four_boxip")
         time.sleep(SLEEP_BOX_LIFT_S)
 
 
 def MultiBoxGo1(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 前进1步")
-        base_action.action("four_front1")
+        base_action.action("four_front11")
         time.sleep(SLEEP_FORWARD_S)
 
 
 def MultiBoxGo2(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 前进2步")
-        base_action.action("four_front2")
+        base_action.action("four_front21")
         time.sleep(SLEEP_FORWARD_S)
 
 
 def MultiBoxGo3(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 前进3步")
-        base_action.action("four_front3")
+        base_action.action("four_front31")
         time.sleep(SLEEP_FORWARD_S)
 
 
@@ -172,14 +172,14 @@ def MultiBoxGo4(n):
 def MultiBoxRMove1(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 右移小步")
-        base_action.action("four_smallright")
+        base_action.action("four_smallright1")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
 def MultiBoxRMove2(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 右移大步")
-        base_action.action("four_bigright")
+        base_action.action("four_bigright1")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
@@ -193,35 +193,35 @@ def MultiBoxLMove1(n):
 def MultiBoxLMove2(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 左移大步")
-        base_action.action("four_bigleft")
+        base_action.action("four_bigleft1")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
 def MultiBoxRturn30_2(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 右转30度")
-        base_action.action("four_rightturn30")
+        base_action.action("four_rightturn301")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
 def MultiBoxLturn30_2(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 左转30度")
-        base_action.action("four_leftturn30")
+        base_action.action("four_leftturn301")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
 def MultiBoxRturn10_2(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 右转10度")
-        base_action.action("four_rightturn10")
+        base_action.action("four_rightturn101")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
 def MultiBoxLturn10_2(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 左转10度")
-        base_action.action("four_leftturn10")
+        base_action.action("four_leftturn101")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
