@@ -79,7 +79,7 @@ def SingleBoxRMove1(n):
 def SingleBoxRMove2(n):
     for _ in range(n):
         print("[抱箱一个动作组] 右移大步")
-        base_action.action("one_bigright1")
+        base_action.action("one_bigright3")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
@@ -165,7 +165,7 @@ def MultiBoxGo3(n):
 def MultiBoxGo4(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 前进4步")
-        base_action.action("four_front4")
+        base_action.action("four_front41")
         time.sleep(SLEEP_FORWARD_S)
 
 
@@ -179,7 +179,7 @@ def MultiBoxRMove1(n):
 def MultiBoxRMove2(n):
     for _ in range(n):
         print("[抱箱二或四个动作组] 右移大步")
-        base_action.action("four_bigright1")
+        base_action.action("four_bigright3")
         time.sleep(SLEEP_SIDE_TURN_S)
 
 
@@ -495,7 +495,7 @@ SLEEP_DIRECT_BOX_AFTER_UP_S = 0.3
 # ---- 视觉取箱像素阈值 ----
 GOTO_BOX_X_LEFT = 239
 GOTO_BOX_X_RIGHT = 385
-GOTO_BOX_Y_FAR = 290
+GOTO_BOX_Y_FAR = 340
 FIND_BOX_BLUR_KSIZE = (3, 3)
 FIND_BOX_ERODE_ITERS = 2
 FIND_BOX_DILATE_KERNEL = (4, 4)
@@ -504,10 +504,10 @@ FIND_BOX_DILATE_ITERS = 2
 # ---- Tag yaw 约定：marker[3]+90 才是对正用角度 ----
 TAG_YAW_OFFSET_DEG = 90
 
-# ---- ID1 对正（2026-10-31：原始 Y 采用非对称容忍范围；2026-11-26：左移 0.08m；2026-11-28：右移 0.03m）----
-ID1_DYN_THETA = 8                  # 角度通过容差：|θ|≤此值才算达标（固定±8°）
-ID1_Y_MIN_M = -0.17                # 原始视觉 Y 下限（-0.20 右移 0.03m → -0.17）
-ID1_Y_MAX_M = -0.07                # 原始视觉 Y 上限（-0.10 右移 0.03m → -0.07）
+# ---- ID1 对正（原始 Y 允许范围调整为 -0.10～0.03m）----
+ID1_DYN_THETA = 6                  # 角度通过容差：|θ|≤此值才算达标（固定±6°）
+ID1_Y_MIN_M = -0.10                # 原始视觉 Y 允许下限
+ID1_Y_MAX_M = 0.03                 # 原始视觉 Y 允许上限
 ID1_Y_BIG_MOVE_M = 0.20            # 横向大档门槛：|Y误差|>此值用 Move2，否则 Move1
 ID1_LEFT_BIG_EXTRA_DEG = 5         # 左转大档：θ > dyn_theta + 此值 → Lturn30，否则 Lturn10
 ID1_RIGHT_BIG_EXTRA_DEG = 3        # 右转大档：θ < -(dyn_theta + 此值) → Rturn30，否则 Rturn10
@@ -545,7 +545,7 @@ ID3_THETA_THRESHOLD = 10           # 角度对正容差(度)，传入 turn_to_ta
 # ---- ID4 对正 / 丢码 ----
 ID4_RIGHT_BIG_EXTRA = 8            # 两条路线统一用原搜寻门槛：θ < -(theta_threshold + 此值) → Rturn30
 ID4_Y_GATE_BIAS = 0.05             # 横向门控/大小档偏置（与 y_threshold 组合）
-ID4_X_GO2_LIMIT_M = 0.28           # 前进大档：x_error > 此值 → Go2，否则 Go1
+ID4_X_GO2_LIMIT_M = 0.23           # 前进大档：x_error > 此值 → Go2，否则 Go1
 ID4_Y_OFFSET = 0.1                 # 横向目标偏置：y_error = dis_y - 此值
 ID4_THETA_OFFSET = 0               # 角度目标偏置：theta_error = θ - 此值
 ID4_THETA_THRESHOLD = 5            # 角度死区(度)：与 turn_to_tag 默认 theta_threshold 一致
@@ -562,7 +562,7 @@ ID4_SCAN_PHASE_MAX_TURNS = 8       # 单阶段最多转向次数安全兜底（�
 
 # ---- ID5 对正 ----
 ID5_DYN_THETA = 10                 # 角度通过容差：固定 ±10°（不再按 |y| 分级）
-ID5_Y_IN_M = 0.12                  # 横向达标：|Y|≤此值才进入前后距离判断
+ID5_Y_IN_M = 0.06                  # 横向达标：|dis_y|≤0.06m 才进入前后距离判断
 ID5_FORWARD_LIMIT = 0.30             # ★ 2026-10-30：0.2 → 0.30；前后距离 ≤ 此值(m) 即对正；未到则每次 BoxGo1
 ID5_LEFT_BIG_EXTRA_DEG = 20        # 左转大档：θ > dyn_theta + 此值 → Lturn30，否则 Lturn10
 ID5_RIGHT_BIG_EXTRA_DEG = 5        # 右转大档：θ < -(dyn_theta + 此值) → Rturn30，否则 Rturn10
@@ -570,7 +570,7 @@ ID5_TIGHT_SUB_DEG = 5              # 精调角：tight = max(dyn_theta - 此值,
 ID5_X_MICRO_M = 0.02               # 前后微距：x_error ≤ 此值视为到位可完成
 ID5_X_GO2_EXTRA_M = 0.1            # 前进大档：x > x_threshold + 此值 → Go2，否则 Go1
 ID5_X_OFFSET = 0.13                # 前后目标偏置：x_error = dis_x - 此值
-ID5_Y_OFFSET = 0.02                # 横向目标偏置：y_error = dis_y - 此值
+ID5_Y_OFFSET = 0.0                 # 横向目标居中：范围为 dis_y ∈ [-0.06, 0.06]m
 ID5_THETA_OFFSET = 0               # 角度目标偏置：theta_error = θ - 此值
 ID5_X_THRESHOLD = 0.03             # 前后对正容差(米)；x_in = x_error ≤ 此值
 ID5_Y_THRESHOLD = 0.03             # 横向对正容差(米)，传入 turn_to_tag（ID5 实际用 Y_IN）
@@ -582,6 +582,10 @@ BLIND_SEARCH_BIG_EXTRA_DEG = 20    # 盲搜摆正大档：|err| > TOL + 此值 �
 
 
 # ==================== 全局参数 ====================
+
+class ExitRequested(Exception):
+    """Raised when the operator selects exit from the round menu."""
+
 
 Chest_img = None
 ChestOrg = None
@@ -620,6 +624,7 @@ is_start_moved = False
 id1_blind_count = 0
 id2_blind_count = 0
 id3_blind_count = 0
+id3_blind_transition_pending = False
 id4_blind_count = 0
 id5_blind_count = 0
 
@@ -664,9 +669,9 @@ id4_scan_phase_turns = 0          # 当前阶段已发转向次数（安全兜�
 TAG_LOST_COMPLETE_SECONDS = 0.6
 TAG2_X_OFFSET = 0.08
 TAG2_X_THRESHOLD = 0.01
-TAG2_FORWARD_LIMIT = 0.16
+TAG2_FORWARD_LIMIT = 0.19
 TAG2_GO2_EXTRA_M = 0.15    # 距离差超过此值 → 走大步
-TAG2_LOST_FORWARD_STEP_M = 0.025    # 丢码估算：每前进一步从最后距离扣 0.025m；对正界限仍是上面的 0.155m
+TAG2_LOST_FORWARD_STEP_M = 0.025    # 丢码估算：每前进一步从最后距离扣 0.025m
 TAG4_X_OFFSET = 0.11
 TAG4_X_THRESHOLD = 0.05
 TAG4_FORWARD_ERROR = 0.1         
@@ -996,7 +1001,7 @@ def mag_recover_turn(now=None):
     return True
 
 
-def blind_heading_guard():
+def blind_heading_guard(allow_mag_assist=False):
     """盲搜前的地磁介入：航向偏差超过 BLIND_SEARCH_ANGLE_TOL 就先转向摆正。
 
     返回 True  = 本周期已经转向，调用方不要再执行盲搜动作
@@ -1004,7 +1009,8 @@ def blind_heading_guard():
     """
     if forced_action_lock:
         return False
-    if not (USE_MAG_HEADING and HEADING_ZERO is not None):
+    if not ((USE_MAG_HEADING or (allow_mag_assist and MAG_ASSIST))
+            and HEADING_ZERO is not None):
         return False
 
     rel = current_relative_heading()
@@ -1061,12 +1067,16 @@ def wait_for_round_start(input_func=input, output=print):
     output("[选项] 1 = 视觉搜寻取箱 + 抱箱一个动作组")
     output("[选项] 2 = 直接抱起取箱 + 抱箱二或四个动作组")
     output("[选项] 3 = 直接抱起取箱 + 抱箱一个动作组")
+    output("[选项] exit = 退出整个程序")
 
     while True:
-        choice = input_func("请输入 1 / 2 / 3 开始本轮：").strip()
+        choice = input_func("请输入 1 / 2 / 3 开始本轮，或输入 exit 退出：").strip()
+
+        if choice.lower() == "exit":
+            raise ExitRequested()
 
         if choice not in ("1", "2", "3"):
-            output("[输入无效] 只能输入 1 / 2 / 3，机器人尚未开始动作")
+            output("[输入无效] 请输入 1 / 2 / 3 或 exit，机器人尚未开始动作")
             continue
 
         selected_route, selected_action_group = ROUTE_GROUP_PRESETS[int(choice)]
@@ -1159,12 +1169,8 @@ def goto_box():
         elif chest_circle_x > GOTO_BOX_X_RIGHT:
             print("  -> 色块偏右，执行右侧移小步")
             BoxRMove1(1)
-        elif chest_circle_y < GOTO_BOX_Y_FAR:
-            print(f"  -> 色块距离较远，前进1步，Y={chest_circle_y}")
-            BoxGo1(1)
-            time.sleep(SLEEP_GOTO_BOX_AFTER_FORWARD_S)
         else:
-            print("[微调对准] 色块位置满足抱箱条件")
+            print("[微调对准] 色块左右已对正，直接抱箱")
             Box_Up(1)
             level = "end_box"
 
@@ -1207,9 +1213,10 @@ def leave_pickup_area():
     if selected_route == ROUTE_SEARCH:
         BoxLMove2(2)
     else:
-        # ★ 2026-10-22：直接抱起路线左侧大步 5 → 4
+        # ★ 直接抱起路线（选项 2 和 3）：左移 4 个大步 + 1 个左小步
         time.sleep(SLEEP_DIRECT_ROUTE_BEFORE_SIDE_S)
         BoxLMove2(4)
+        BoxLMove1(1)
 
     ID = 1
     step = 1
@@ -1233,7 +1240,7 @@ def search_for_id():
         print("[ID=2盲搜] 前进2步")
         BoxGo2(1)
     elif ID == 3:
-        BoxRMove2(1)
+        BoxRMove2(2)
     elif ID == 4:
         BoxGo3(1)
     elif ID == 5:
@@ -1251,6 +1258,7 @@ def clear_tag_tracking():
     global tag4_lost_baseline_x_error, tag4_lost_forward_steps
     global tag2_lost_baseline_dis_x, tag2_lost_forward_steps
     global id2_full_align
+    global id3_blind_transition_pending
     global id4_presearch_active, id4_presearch_confirmed
     global id4_presearch_consecutive, id4_presearch_scan_step
     global id4_presearch_heading_restored, id4_presearch_forward_steps
@@ -1264,6 +1272,7 @@ def clear_tag_tracking():
     tag_was_seen = False
     aligning_tag_id = 0
     id2_full_align = False
+    id3_blind_transition_pending = False
     last_seen_time = None
     last_seen_dis_x = None
     last_seen_dis_y = None
@@ -1605,14 +1614,15 @@ def _run_complete_actions(tag_id):
     clear_tag_tracking()
 
     if tag_id == 1:
-        print("[号码完成] ID=1 对正完成，前进4步*2后切到 ID=2")
-        BoxGo4(2)
+        print("[号码完成] ID=1 对正完成，前进3步*2后切到 ID=2")
+        BoxGo2(1)
+        BoxGo3(1)
         ID = 2
         return False
 
     if tag_id == 2:
         print("[号码完成] ID=2 对正完成，执行后置动作")
-        BoxRMove2(1)
+        BoxRMove2(2)
         ID = 3
         return False
 
@@ -1625,8 +1635,9 @@ def _run_complete_actions(tag_id):
         return False
 
     if tag_id == 4:
-        print("[号码完成] ID=4 对正完成，左移大步×3后切到 ID=5")
+        print("[号码完成] ID=4 对正完成，左移大步×2再左移小步×2后切到 ID=5")
         BoxLMove2(2)
+        BoxLMove1(2)
         ID = 5
         return False
 
@@ -1701,6 +1712,46 @@ def reset_round_state(sleep_func=time.sleep):
         f"[轮次重置] 等待下一次输入路线与动作组，"
         f"第{round}轮路线由你选择"
     )
+
+
+def reset_interrupted_round_state():
+    """Discard the interrupted round and return to the menu without advancing the round number."""
+    global ID, step, level, round_started, forced_action_lock
+    global selected_action_group, selected_route, round_start_time
+    global id1_blind_count, id2_blind_count, id3_blind_count
+    global id4_blind_count, id5_blind_count, is_start_moved
+
+    ID = 0
+    step = 3
+    level = "start_box"
+    round_started = False
+    forced_action_lock = False
+    selected_action_group = None
+    selected_route = None
+    round_start_time = None
+    id1_blind_count = 0
+    id2_blind_count = 0
+    id3_blind_count = 0
+    id4_blind_count = 0
+    id5_blind_count = 0
+    is_start_moved = False
+    clear_tag_tracking()
+    print(f"[轮次中断] 第{round}轮状态已清理，返回 1 / 2 / 3 菜单")
+
+
+def handle_manual_interrupt():
+    """Lower the box for an active round, then return to the round menu."""
+    print("\n[系统] 收到 Ctrl+C，准备取消当前轮")
+    if round_started:
+        print("[中断处理] 先执行 boxdown 动作")
+        try:
+            Box_Down(1)
+        except Exception as exc:
+            print(f"[中断处理][警告] boxdown 调用失败：{exc}")
+            dbg('handle_manual_interrupt', 'Box_Down failed: %s:%s', type(exc).__name__, exc)
+    else:
+        print("[中断处理] 当前没有运行中的轮次，跳过 boxdown")
+    reset_interrupted_round_state()
 
 
 # ==================== Tag 对正 ====================
@@ -2033,6 +2084,11 @@ def process_marker(current_marker, now=None):
         f"X={robot_tag_x:.3f}m，Y={robot_tag_y:.3f}m，角度={tag_yaw:.1f}°"
     )
 
+    if ID == 3 and id3_blind_transition_pending:
+        return process_id3_blind_transition()
+
+    if ID == 3 and marker_id != 3 and not (tag_was_seen and aligning_tag_id == 3):
+        return process_never_seen_missing()
     if ID == 3 and id4_presearch_active and marker_id != 4:
         id4_presearch_consecutive = 0
 
@@ -2222,7 +2278,11 @@ def process_marker(current_marker, now=None):
 
 
 def process_never_seen_missing():
-    global ID, id3_blind_count, id4_blind_count, id5_blind_count
+    global ID,id1_blind_count, id3_blind_count, id4_blind_count, id5_blind_count
+    global id3_blind_transition_pending
+
+    if ID == 3 and id3_blind_transition_pending:
+        return process_id3_blind_transition()
 
     dbg('process_never_seen_missing', 'ID=%s id3=%s id4=%s id5=%s',
         ID, id3_blind_count, id4_blind_count, id5_blind_count)
@@ -2251,16 +2311,17 @@ def process_never_seen_missing():
         return False
     
     if ID == 3:
-        id3_blind_count += 1
-        print(f"[ID=3盲搜] 第{id3_blind_count}次")
-        if id3_blind_count >= 1:
-            BoxRMove2(3)
-            id3_blind_count = 0
-            id4_blind_count = 0
-            ID = 4
-        else:
-            search_for_id()
-        return False
+        if id3_blind_count < 2:
+            id3_blind_count += 1
+            print(f"[ID=3盲搜] 第{id3_blind_count}/2次，右移大步后返回识别")
+            BoxRMove2(1)
+            return False
+
+        print("[ID=3盲搜过渡] 两次右移大步后仍未识别，右移小步并开始过渡")
+        BoxRMove1(1)
+        id3_blind_count = 0
+        id3_blind_transition_pending = True
+        return process_id3_blind_transition()
 
     if ID == 4:
         id4_blind_count += 1
@@ -2273,6 +2334,29 @@ def process_never_seen_missing():
         return complete_current_tag(5)
 
     search_for_id()
+    return False
+
+
+def process_id3_blind_transition():
+    """ID=3 未见码后的独立过渡：校正航向，再执行固定前进并进入 ID=4。"""
+    global ID, id3_blind_transition_pending, id4_blind_count
+
+    if not id3_blind_transition_pending:
+        return False
+
+    if blind_heading_guard():
+        print("[ID=3盲搜过渡] 航向正在修正，保持 ID=3，暂不前进")
+        return False
+
+    print("[ID=3盲搜过渡] 航向检查通过；请确保前方畅通（当前未接入障碍检测）")
+    print("[ID=3盲搜过渡] 执行原强制前进4步×2")
+    BoxGo4(2)
+
+    id3_blind_transition_pending = False
+    id4_blind_count = 0
+    ID = 4
+    start_id4_presearch(advance_done=True)
+    print("[ID=3盲搜过渡] 固定前进完成，切换到 ID=4 搜寻")
     return False
 
 
@@ -2315,7 +2399,7 @@ def process_tag2_missing(now):
         f"对正界限={TAG2_FORWARD_LIMIT:.3f}m"
     )
 
-    # 估算已经进到原来的对正界限内：不再前进，沿用短暂保持后完成。
+    # 估算已经进入对正界限内：不再前进，沿用短暂保持后完成。
     if estimated_dis_x <= TAG2_FORWARD_LIMIT:
         if lost_duration < TAG_LOST_COMPLETE_SECONDS:
             print(
@@ -2342,7 +2426,7 @@ def process_tag2_missing(now):
         time.sleep(SLEEP_LOST_HOLD_S)
         return False
 
-    # 两步之后仍会停在界限外才进两步，否则进一步，避免一次跨过 0.155m。
+    # 两步之后仍会停在界限外才进两步，否则进一步，避免一次跨过对正界限。
     two_step_dis_x = estimated_dis_x - 2 * TAG2_LOST_FORWARD_STEP_M
     if two_step_dis_x > TAG2_FORWARD_LIMIT:
         move_steps = 2
@@ -2596,7 +2680,8 @@ def main():
     print("[固定规则] 三种状态机：1=视觉搜寻+抱箱一个，2=直接抱起+抱箱二或四个，3=直接抱起+抱箱一个")
     print("[固定参数] 不读取标定，不启用自学习")
 
-    rospy.init_node("image_listener")
+    # 禁用 rospy 默认 SIGINT 接管，避免 Ctrl+C 直接触发 is_shutdown() 跳过 boxdown 和退回菜单
+    rospy.init_node("image_listener", disable_signals=True)
 
     # ---------- 动作记录与执行诊断：记录动作名，并检测队列跳过 / 超时 / 异常 ----------
     if _install_action_recorder():
@@ -2643,17 +2728,23 @@ def main():
         else:
             print("[地磁] 初始方向重置失败 → 地磁辅助不可用（不影响摄像头角度判定）")
 
-    try:
-        run_loop(Tag)
-    except rospy.ROSInterruptException as e:
-        print("[系统] ROS 已关闭，机器人程序安全退出")
-        dbg('main', 'ROSInterruptException: %s', e)
-    except rospy.ServiceException as exc:
-        print(f"[系统错误] 动作服务调用失败: {exc}")
-        dbg('main', 'ServiceException: %s:%s', type(exc).__name__, exc)
-    except KeyboardInterrupt as e:
-        print("[系统] 收到手动停止指令，机器人程序安全退出")
-        dbg('main', 'KeyboardInterrupt: %s', e)
+    while not rospy.is_shutdown():
+        try:
+            run_loop(Tag)
+        except KeyboardInterrupt:
+            print("[安全提示] 已发送给机器人的动作不会被 Ctrl+C 撤销")
+            handle_manual_interrupt()
+        except ExitRequested:
+            print("[系统] 收到 exit，正在关闭程序")
+            rospy.signal_shutdown("operator selected exit")
+        except rospy.ROSInterruptException as e:
+            print("[系统] ROS 已关闭，机器人程序安全退出")
+            dbg('main', 'ROSInterruptException: %s', e)
+            break
+        except rospy.ServiceException as exc:
+            print(f"[系统错误] 动作服务调用失败: {exc}")
+            dbg('main', 'ServiceException: %s:%s', type(exc).__name__, exc)
+            break
 
 
 if __name__ == "__main__":
